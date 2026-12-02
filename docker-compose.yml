@@ -8,6 +8,8 @@ services:
     ports:
       - "8000:8000"
     command: php -S 0.0.0.0:8000 -t public
+    depends_on:
+      - database
 
   frontend:
     build: ./frontend
@@ -20,3 +22,20 @@ services:
       - "3000:3000"
     depends_on:
       - php
+
+  database:
+    image: mysql:8.0
+    container_name: mon_stock_database
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: mon_stock
+      MYSQL_USER: mon_stock_user
+      MYSQL_PASSWORD: mon_stock_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - database_data:/var/lib/mysql
+
+volumes:
+  database_data:
