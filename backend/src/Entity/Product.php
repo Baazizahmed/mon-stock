@@ -52,6 +52,7 @@ class Product
     public function __construct()
     {
         $this->stockMovements = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
