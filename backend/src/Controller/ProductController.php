@@ -28,4 +28,27 @@ final class ProductController extends AbstractController
 
         return $this->json($data);
     }
+
+        #[Route('/api/products/{id}', name: 'api_products_show', methods: ['GET'])]
+    public function show(int $id, ProductRepository $productRepository): JsonResponse
+    {
+        $p = $productRepository->find($id);
+
+        if ($p === null) {
+            return $this->json(['error' => 'Produit introuvable'], 404);
+        }
+
+        return $this->json([
+            'id' => $p->getId(),
+            'name' => $p->getName(),
+            'description' => $p->getDescription(),
+            'sku' => $p->getSku(),
+            'price' => $p->getPrice(),
+            'quantity' => $p->getQuantity(),
+            'minQuantity' => $p->getMinQuantity(),
+            'category' => $p->getCategory()?->getName(),
+            'supplier' => $p->getSupplier()?->getName(),
+            'createdAt' => $p->getCreatedAt()?->format('Y-m-d H:i:s'),
+        ]);
+    }
 }
