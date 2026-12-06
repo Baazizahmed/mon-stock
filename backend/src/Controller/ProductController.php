@@ -33,7 +33,7 @@ final class ProductController extends AbstractController
         return $this->json($data);
     }
 
-    #[Route('/api/products/{id}', name: 'api_products_show', methods: ['GET'])]
+    #[Route('/api/products/{id}', name: 'api_products_show', methods: ['GET'], requirements: ['id' => '\d+'])]
     public function show(int $id, ProductRepository $productRepository): JsonResponse
     {
         $p = $productRepository->find($id);
@@ -154,5 +154,28 @@ final class ProductController extends AbstractController
         $entityManager->flush();
 
         return $this->json(['message' => 'Produit supprimé']);
+    }
+
+    #[Route('/api/products/low-stock', name: 'api_products_low_stock', methods: ['GET'])]
+    public function lowStock(ProductRepository $productRepository): JsonResponse
+    {
+        $products = $productRepository->findLowStock();
+
+        $data = array_map(fn($p) => [
+            'id' => $p->getId(),
+            'name' => $p->getName(),
+            'sku' => $p->getSku(),
+            'price' => $p->getPrice(),
+            'quantity' => $p->getQuantity(),
+            'minQuantity' => $p->getMinQuantity(),
+            'category' => $p->getCategory()?->getName(),
+            'supplier' => $p->getSupplier()?->getName(),
+        ], $products);
+
+        return $this->json($data);
+
+
+        
+    
     }
 }
