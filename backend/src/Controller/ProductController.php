@@ -89,4 +89,55 @@ final class ProductController extends AbstractController
 
         return $this->json(['id' => $product->getId(), 'message' => 'Produit créé'], 201);
     }
+
+    #[Route('/api/products/{id}', name: 'api_products_update', methods: ['PUT'])]
+    public function update(
+        int $id,
+        Request $request,
+        ProductRepository $productRepository,
+        EntityManagerInterface $entityManager,
+        CategoryRepository $categoryRepository,
+        SupplierRepository $supplierRepository
+    ): JsonResponse {
+        $product = $productRepository->find($id);
+
+        if ($product === null) {
+            return $this->json(['error' => 'Produit introuvable'], 404);
+        }
+
+        $data = json_decode($request->getContent(), true);
+
+        if (!$data) {
+            return $this->json(['error' => 'Données invalides'], 400);
+        }
+
+        if (isset($data['name'])) {
+            $product->setName($data['name']);
+        }
+        if (array_key_exists('description', $data)) {
+            $product->setDescription($data['description']);
+        }
+        if (isset($data['sku'])) {
+            $product->setSku($data['sku']);
+        }
+        if (isset($data['price'])) {
+            $product->setPrice((string) $data['price']);
+        }
+        if (isset($data['quantity'])) {
+            $product->setQuantity((int) $data['quantity']);
+        }
+        if (isset($data['minQuantity'])) {
+            $product->setMinQuantity((int) $data['minQuantity']);
+        }
+        if (array_key_exists('categoryId', $data)) {
+            $product->setCategory($data['categoryId'] ? $categoryRepository->find($data['categoryId']) : null);
+        }
+        if (array_key_exists('supplierId', $data)) {
+            $product->setSupplier($data['supplierId'] ? $supplierRepository->find($data['supplierId']) : null);
+        }
+
+        $entityManager->flush();
+
+        return $this->json(['message' => 'Produit mis à jour']);
+    }
 }
