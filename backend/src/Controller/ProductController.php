@@ -140,4 +140,19 @@ final class ProductController extends AbstractController
 
         return $this->json(['message' => 'Produit mis à jour']);
     }
+
+    #[Route('/api/products/{id}', name: 'api_products_delete', methods: ['DELETE'])]
+    public function delete(int $id, ProductRepository $productRepository, EntityManagerInterface $entityManager): JsonResponse
+    {
+        $product = $productRepository->find($id);
+
+        if ($product === null) {
+            return $this->json(['error' => 'Produit introuvable'], 404);
+        }
+
+        $entityManager->remove($product);
+        $entityManager->flush();
+
+        return $this->json(['message' => 'Produit supprimé']);
+    }
 }
