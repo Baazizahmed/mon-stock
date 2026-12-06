@@ -14,7 +14,7 @@ Application de gestion de stock pour petite boutique — projet d'apprentissage 
 
 ## Prérequis
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et **lancé**
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installé et lancé
 - Git
 
 ## Installation
@@ -22,7 +22,7 @@ Application de gestion de stock pour petite boutique — projet d'apprentissage 
 Cloner le dépôt :
 
 ```bash
-git clone [https://github.com/Baazizahmed/mon-stock.git](https://github.com/Baazizahmed/mon-stock.git)
+git clone https://github.com/Baazizahmed/mon-stock.git
 cd mon-stock
 ```
 
@@ -49,10 +49,9 @@ Le service MySQL est défini dans `docker-compose.yml` :
 | Base | `mon_stock` |
 | Utilisateur | `mon_stock_user` |
 
-Le fichier `backend/.env` contient un `DATABASE_URL` avec un mot de passe factice.
-Pour le développement, crée `backend/.env.dev.local` (ignoré par Git) avec le vrai mot de passe :
+Le fichier `backend/.env` contient un `DATABASE_URL` avec un mot de passe factice. Pour le développement, crée `backend/.env.dev.local` (ignoré par Git) avec le vrai mot de passe :
 
-```env
+```
 DATABASE_URL="mysql://mon_stock_user:<mot_de_passe>@database:3306/mon_stock?serverVersion=8.0&charset=utf8mb4"
 ```
 
@@ -71,11 +70,39 @@ docker compose exec php php bin/console dbal:run-sql "SELECT 1"
 | Frontend React | http://localhost:3000 |
 | API Symfony | http://localhost:8000 |
 | Route de test API | http://localhost:8000/api/test |
-| MySQL | localhost:3306 |
+| MySQL | `localhost:3306` |
+
+## API produits
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/api/products` | Liste des produits |
+| GET | `/api/products/{id}` | Détail d'un produit |
+| POST | `/api/products` | Création d'un produit |
+| PUT | `/api/products/{id}` | Modification d'un produit |
+| DELETE | `/api/products/{id}` | Suppression d'un produit |
+| GET | `/api/products/low-stock` | Produits dont `quantity <= minQuantity` |
+
+Codes de réponse : `200` OK, `201` créé, `400` données invalides, `404` produit introuvable.
+
+Champs d'un produit : `name`, `description`, `sku` (unique), `price`, `quantity`, `minQuantity`, `categoryId`, `supplierId`.
+
+Exemples (PowerShell) :
+
+```powershell
+# Créer un produit
+Invoke-RestMethod -Uri http://localhost:8000/api/products -Method POST -ContentType "application/json" -Body '{"name":"Webcam HD","sku":"WEB-001","price":"49.90","quantity":10,"minQuantity":3,"categoryId":1,"supplierId":1}'
+
+# Modifier un produit
+Invoke-RestMethod -Uri http://localhost:8000/api/products/15 -Method PUT -ContentType "application/json" -Body '{"quantity":0}'
+
+# Supprimer un produit
+Invoke-RestMethod -Uri http://localhost:8000/api/products/15 -Method DELETE
+```
 
 ## Structure du projet
 
-```text
+```
 mon-stock/
 ├── backend/          # API Symfony
 ├── frontend/         # Application React
@@ -99,6 +126,9 @@ docker compose logs database
 # Exécuter une commande Symfony
 docker compose exec php php bin/console <commande>
 
+# Lister les routes de l'API
+docker compose exec php php bin/console debug:router
+
 # Installer un paquet Composer
 docker compose exec php composer require <paquet>
 
@@ -115,10 +145,11 @@ docker compose exec database mysql -u mon_stock_user -p
 - [x] API Symfony avec route de test
 - [x] Connexion React ↔ API et configuration CORS
 - [x] Configuration MySQL et installation de Doctrine
-- [ ] Entités : Category, Supplier, Product
-- [ ] CRUD des produits
+- [x] Entités : Category, Supplier, Product
+- [x] API produits : CRUD (liste, détail, création, modification, suppression)
+- [x] API : endpoint des produits en stock faible
 - [ ] Mouvements de stock (entrées / sorties)
-- [ ] Alerte de stock faible
+- [ ] Affichage des produits dans React
 - [ ] Recherche et filtres
 - [ ] Interfaces administrateur et utilisateur
 
@@ -126,13 +157,13 @@ docker compose exec database mysql -u mon_stock_user -p
 
 Ce projet suit une convention de branches par sprint/ticket :
 
-```text
+```
 sprintX-ticketY-type/nom-du-ticket
 ```
 
 Types utilisés : `add/`, `feat/`, `fix/`, `refactor/`
 
-Voir [`documentation/JOURNAL.md`](documentation/JOURNAL.md) pour l'historique complet du développement.
+Voir [documentation/JOURNAL.md](https://github.com/Baazizahmed/mon-stock/blob/main/documentation/JOURNAL.md) pour l'historique complet du développement.
 
 ## Licence
 
