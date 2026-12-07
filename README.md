@@ -100,6 +100,27 @@ Invoke-RestMethod -Uri http://localhost:8000/api/products/15 -Method PUT -Conten
 Invoke-RestMethod -Uri http://localhost:8000/api/products/15 -Method DELETE
 ```
 
+## API catégories et fournisseurs
+
+Routes en lecture seule, utilisées pour remplir les listes déroulantes du formulaire produit.
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/api/categories` | Liste des catégories (`id`, `name`) |
+| GET | `/api/suppliers` | Liste des fournisseurs (`id`, `name`) |
+
+Exemple de réponse de `/api/categories` :
+
+```json
+[
+  { "id": 4, "name": "Informatique" },
+  { "id": 5, "name": "Bureau" },
+  { "id": 6, "name": "Mobilier" }
+]
+```
+
+Seuls `id` et `name` sont renvoyés, pour éviter les références circulaires entre entités (catégorie ↔ produits, fournisseur ↔ produits).
+
 ## Structure du projet
 
 ```
@@ -148,8 +169,10 @@ docker compose exec database mysql -u mon_stock_user -p
 - [x] Entités : Category, Supplier, Product
 - [x] API produits : CRUD (liste, détail, création, modification, suppression)
 - [x] API : endpoint des produits en stock faible
+- [x] API catégories et fournisseurs (lecture)
+- [x] Affichage de la liste des produits dans React
+- [ ] Formulaire d'ajout de produit dans React
 - [ ] Mouvements de stock (entrées / sorties)
-- [ ] Affichage des produits dans React
 - [ ] Recherche et filtres
 - [ ] Interfaces administrateur et utilisateur
 
