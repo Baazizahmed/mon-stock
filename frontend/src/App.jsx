@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchApiTest, fetchProducts } from './services/api';
+import ProductForm from './components/ProductForm';
 import './App.css';
 
 function App() {
@@ -9,18 +10,23 @@ function App() {
   useEffect(() => {
     fetchApiTest()
       .then((data) => setMessage(data.message))
-      .catch(() => setMessage('Erreur de connexion à l\'API'));
+      .catch(() => setMessage("Erreur de connexion à l'API"));
   }, []);
 
-  useEffect(() => {
+  const loadProducts = () => {
     fetchProducts()
       .then((data) => setProducts(data))
       .catch(() => console.error('Erreur de chargement des produits'));
+  };
+
+  useEffect(() => {
+    loadProducts();
   }, []);
 
   return (
     <div>
       <h1>Mon Stock</h1>
+      <ProductForm onProductAdded={loadProducts} />
       <p>Réponse de l'API Symfony : {message}</p>
 
       <table>
