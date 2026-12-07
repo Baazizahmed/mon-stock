@@ -15,3 +15,33 @@ export async function fetchProducts() {
   }
   return response.json();
 }
+
+export async function fetchCategories() {
+  const response = await fetch(`${API_BASE_URL}/api/categories`);
+  if (!response.ok) {
+    throw new Error('Erreur réseau');
+  }
+  return response.json();
+}
+
+export async function fetchSuppliers() {
+  const response = await fetch(`${API_BASE_URL}/api/suppliers`);
+  if (!response.ok) {
+    throw new Error('Erreur réseau');
+  }
+  return response.json();
+}
+
+export async function createProduct(product) {
+  const response = await fetch(`${API_BASE_URL}/api/products`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(product),
+  });
+  if (!response.ok) {
+    throw new Error('Erreur lors de la création');
+  }
+  return response.json();
+} 
