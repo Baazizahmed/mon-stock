@@ -38,6 +38,12 @@ Installer les dépendances backend (première fois uniquement) :
 docker compose exec php composer install
 ```
 
+Appliquer les migrations (création des tables) :
+
+```bash
+docker compose exec php php bin/console doctrine:migrations:migrate
+```
+
 ## Configuration de la base de données
 
 Le service MySQL est défini dans `docker-compose.yml` :
@@ -71,6 +77,12 @@ docker compose exec php php bin/console dbal:run-sql "SELECT 1"
 | API Symfony | http://localhost:8000 |
 | Route de test API | http://localhost:8000/api/test |
 | MySQL | `localhost:3306` |
+
+## Fonctionnalités du frontend
+
+- Liste des produits dans un tableau
+- Formulaire d'ajout de produit avec listes déroulantes de catégories et de fournisseurs
+- Mise à jour automatique de la liste après un ajout, sans recharger la page
 
 ## API produits
 
@@ -171,7 +183,8 @@ docker compose exec database mysql -u mon_stock_user -p
 - [x] API : endpoint des produits en stock faible
 - [x] API catégories et fournisseurs (lecture)
 - [x] Affichage de la liste des produits dans React
-- [ ] Formulaire d'ajout de produit dans React
+- [x] Formulaire d'ajout de produit dans React
+- [ ] Modification et suppression de produits dans React
 - [ ] Mouvements de stock (entrées / sorties)
 - [ ] Recherche et filtres
 - [ ] Interfaces administrateur et utilisateur
