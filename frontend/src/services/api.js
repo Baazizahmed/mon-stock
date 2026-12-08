@@ -45,3 +45,13 @@ export async function createProduct(product) {
   }
   return response.json();
 } 
+
+export async function deleteProduct(id) {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
+    method: 'DELETE',
+  });
+  if (!response.ok) {
+    throw new Error('Erreur lors de la suppression');
+  }
+  return true;
+}
