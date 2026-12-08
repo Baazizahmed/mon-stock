@@ -80,9 +80,26 @@ docker compose exec php php bin/console dbal:run-sql "SELECT 1"
 
 ## Fonctionnalités du frontend
 
-- Liste des produits dans un tableau
+- Liste des produits dans un tableau (alerte visuelle en cas de stock faible)
 - Formulaire d'ajout de produit avec listes déroulantes de catégories et de fournisseurs
-- Mise à jour automatique de la liste après un ajout, sans recharger la page
+- Suppression d'un produit avec un bouton 🗑️ par ligne et une confirmation avant l'envoi
+- Mise à jour automatique de la liste après un ajout ou une suppression, sans recharger la page
+- Interface stylée et responsive : tableau, formulaire en grille (CSS Grid) qui s'adapte à la largeur de l'écran
+
+### Structure du frontend
+
+```
+frontend/src/
+├── components/
+│   └── ProductForm.jsx   # Formulaire d'ajout de produit
+├── services/
+│   └── api.js            # Appels à l'API Symfony (GET, POST, DELETE)
+├── App.jsx               # Page principale : tableau des produits
+├── App.css               # Styles du tableau et du formulaire
+└── main.jsx
+```
+
+Fonctions de `services/api.js` : `fetchApiTest`, `fetchProducts`, `fetchCategories`, `fetchSuppliers`, `createProduct`, `deleteProduct`.
 
 ## API produits
 
@@ -184,7 +201,9 @@ docker compose exec database mysql -u mon_stock_user -p
 - [x] API catégories et fournisseurs (lecture)
 - [x] Affichage de la liste des produits dans React
 - [x] Formulaire d'ajout de produit dans React
-- [ ] Modification et suppression de produits dans React
+- [x] Suppression de produits dans React
+- [x] Amélioration du style (tableau et formulaire responsive)
+- [ ] Modification de produits dans React
 - [ ] Mouvements de stock (entrées / sorties)
 - [ ] Recherche et filtres
 - [ ] Interfaces administrateur et utilisateur
