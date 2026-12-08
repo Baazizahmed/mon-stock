@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchApiTest, fetchProducts } from './services/api';
+import { fetchApiTest, fetchProducts, deleteProduct } from './services/api';
 import ProductForm from './components/ProductForm';
 import './App.css';
 
@@ -23,19 +23,29 @@ function App() {
     loadProducts();
   }, []);
 
+  const handleDelete = async (id) => {
+    try {
+      await deleteProduct(id);
+      loadProducts();
+    } catch (error) {
+      console.error('Erreur lors de la suppression du produit');
+    }
+  };
+
   return (
     <div>
       <h1>Mon Stock</h1>
       <ProductForm onProductAdded={loadProducts} />
       <p>Réponse de l'API Symfony : {message}</p>
 
-      <table>
+      <table className="product-table">
         <thead>
           <tr>
             <th>Nom</th>
             <th>Catégorie</th>
             <th>Prix</th>
             <th>Quantité</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -48,6 +58,9 @@ function App() {
               <td>{product.category}</td>
               <td>{product.price} €</td>
               <td>{product.quantity}</td>
+              <td>
+                <button className="btn-delete" onClick={() => handleDelete(product.id)} title="Supprimer">🗑️</button>
+              </td>
             </tr>
           ))}
         </tbody>

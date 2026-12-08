@@ -56,7 +56,7 @@ function ProductForm({ onProductAdded }) {
   }, []);
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="product-form" onSubmit={handleSubmit}>
       <h2>Ajouter un produit</h2>
 
       <label>
