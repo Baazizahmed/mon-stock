@@ -6,6 +6,7 @@ import './App.css';
 function App() {
   const [message, setMessage] = useState('Chargement...');
   const [products, setProducts] = useState([]);
+  const [editingProduct, setEditingProduct] = useState(null);
 
   useEffect(() => {
     fetchApiTest()
@@ -35,7 +36,11 @@ function App() {
   return (
     <div>
       <h1>Mon Stock</h1>
-      <ProductForm onProductAdded={loadProducts} />
+      <ProductForm
+        onProductAdded={loadProducts}
+        editingProduct={editingProduct}
+        onCancelEdit={() => setEditingProduct(null)}
+      />
       <p>Réponse de l'API Symfony : {message}</p>
 
       <table className="product-table">
@@ -52,14 +57,29 @@ function App() {
           {products.map((product) => (
             <tr
               key={product.id}
-              className={product.quantity <= product.minQuantity ? 'low-stock' : ''}
+              className={
+                product.quantity <= product.minQuantity ? "low-stock" : ""
+              }
             >
               <td>{product.name}</td>
               <td>{product.category}</td>
               <td>{product.price} €</td>
               <td>{product.quantity}</td>
               <td>
-                <button className="btn-delete" onClick={() => handleDelete(product.id)} title="Supprimer">🗑️</button>
+                <button
+                  className="btn-edit"
+                  onClick={() => setEditingProduct(product)}
+                  title="Modifier"
+                >
+                  ✏️
+                </button>
+                <button
+                  className="btn-delete"
+                  onClick={() => handleDelete(product.id)}
+                  title="Supprimer"
+                >
+                  🗑️
+                </button>
               </td>
             </tr>
           ))}
