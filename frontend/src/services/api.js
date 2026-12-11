@@ -55,3 +55,17 @@ export async function deleteProduct(id) {
   }
   return true;
 }
+
+export async function updateProduct(id, product) {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(product),
+  });
+  if (!response.ok) {
+    throw new Error('Erreur lors de la mise à jour');
+  }
+  return response.json();
+}

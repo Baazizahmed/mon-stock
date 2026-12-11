@@ -213,6 +213,19 @@
   background: #f3f4f6;
 }
 
+.btn-edit {
+  background: #f59e0b;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  margin-right: 0.4rem;
+}
+
+.btn-edit:hover {
+  background: #d97706;
+}
+
 .btn-delete {
   background: #ef4444;
   border: none;
